@@ -73,6 +73,10 @@ module.exports = {
 			...movie,
 		};
 
+		delete storedData.production_companies;
+		delete storedData.production_countries;
+		delete storedData.spoken_languages;
+
 		await channel.send(JSON.stringify(storedData));
 
 		await interaction.editReply(`Found: **${movie.title}** (${movie.release_date?.slice(0, 4)})\n${movie.overview}\n\nAdded to the suggestion list!`);
